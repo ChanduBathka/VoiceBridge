@@ -4,19 +4,17 @@ import {
   CheckSquare,
   ClipboardCheck,
   FileSearch,
-  Info,
   Languages,
   MessageSquare,
   MonitorSmartphone,
-  ShieldCheck,
 } from "lucide-react";
 import type { UIStrings } from "../i18n/translations";
-import type { FeatureAreaId, HealthStatus } from "../types/voicebridge";
+import type { FeatureAreaId } from "../types/voicebridge";
 import { MicButton } from "./MicButton";
 
 interface DashboardViewProps {
   strings: UIStrings;
-  health: HealthStatus | null;
+  health: import("../types/voicebridge").HealthStatus | null;
   totalSavedCount: number;
   isListening: boolean;
   onStartQuickVoice: () => void;
@@ -40,14 +38,11 @@ const FEATURE_CARDS: Array<{
 
 export function DashboardView({
   strings,
-  health,
   totalSavedCount,
   isListening,
   onStartQuickVoice,
   onSelectArea,
 }: DashboardViewProps) {
-  const isDemo = health ? !health.aiConfigured : true;
-
   return (
     <div className="space-y-8">
       <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10">
@@ -77,30 +72,6 @@ export function DashboardView({
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <div
-              className={`rounded-xl border p-5 ${
-                isDemo
-                  ? "border-amber-200 bg-amber-50/60 text-amber-950"
-                  : "border-emerald-200 bg-emerald-50/60 text-emerald-950"
-              }`}
-            >
-              <div className="flex items-start gap-3">
-                {isDemo ? (
-                  <Info className="h-5 w-5 text-amber-700 shrink-0 mt-0.5" />
-                ) : (
-                  <ShieldCheck className="h-5 w-5 text-emerald-700 shrink-0 mt-0.5" />
-                )}
-                <div className="space-y-1.5">
-                  <h2 className="text-sm font-bold">
-                    {isDemo ? strings.modeBanner.demoTitle : strings.modeBanner.liveTitle}
-                  </h2>
-                  <p className="text-sm leading-relaxed opacity-90">
-                    {isDemo ? strings.modeBanner.demoBody : strings.modeBanner.liveBody}
-                  </p>
-                </div>
-              </div>
-            </div>
-
             {totalSavedCount > 0 && (
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 flex items-center justify-between gap-4">
                 <div>
