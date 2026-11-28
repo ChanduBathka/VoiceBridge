@@ -1,0 +1,6 @@
+{
+  "name": "VoiceBridge",
+  "description": "Your Voice, Your Bridge to the Digital World. Multilingual voice-first everyday digital assistant supporting Telugu, English, and Hindi.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
